@@ -24,6 +24,30 @@
           "value": "若存在链收缩，就能在整系数参数环上把较小字母表的移位同调实现为较大字母表的 HOMFLYPT 杨–巴克斯特同调的直和项。"
         }
       },
+      "review": {
+        "boundary_cases": "The ambient empty word is present in degree zero and the supported degree-zero module is zero. A singleton maximum contributes in degree one and has zero boundary. At alphabet size one, the predecessor alphabet is empty and has only its degree-zero word.",
+        "correspondence": {
+          "conclusion": "At each alphabet size there must exist a single family of linear retractions in all nonnegative degrees, which is a left inverse of the inclusion and commutes with the boundary in every positive degree.",
+          "correspondence": "Lean uses a successor-size finite ordinal and a finitely supported word basis, with the supported submodule specifying the unique leading maximum. The injective subtype map expresses the restricted chain-map equality in the ambient module.",
+          "definitions": "The free tensor-word modules use the integral polynomial parameter ring and the normalized operator of Definitions One dot Four and One dot Five. Definition One dot Seven, Figure One dot One and page three fix the face directions, deletions and alternating signs.",
+          "hypotheses": "The ambient alphabet is any positive finite ordered alphabet. The smaller suffix alphabet omits its maximum. The coefficient parameter is formal and the ring is kept integral.",
+          "reviewer": "site-review-9kvrCoecUSog-eeEzSO26zylJYZCNbPcPsvPke3E56w",
+          "scope": "The review covers the affirmative assertion of the second part. The first part with an unrestricted suffix and the ordered-block assertion in Conjecture Five dot Six specify other subcomplexes.",
+          "source_statement": "Page eighteen of the first arXiv version, Section Five, subsection one, Conjecture Five dot Seven, part two, asks for the subcomplex prefixed by the maximum with suffix from the smaller alphabet to split the ambient chain complex."
+        },
+        "dependencies": "The paper constructs the ambient complex in Definitions One dot Two and One dot Five through One dot Seven. The singleton-prefix instance of Proposition Five dot Five establishes closure and the shifted sign. The Lean file directly encodes the boundary and the retraction equations with Mathlib.",
+        "domains": "The paper alphabet size is one larger than the Lean natural parameter. Degrees are nonnegative and the scalars are integer polynomials in the formal square parameter. The chain equation quantifies over arbitrary ambient chains.",
+        "evidence": {
+          "audit_sha256": "cf2df4f00b9a3288fff6806e8f62d69848651ab92d5f15fdd4edf9bc7491604a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8588296d76af4d6d45bccc2fa24f7a19a33cd86fd82f8c1a67ef1ab1ac3f696"
+        },
+        "nonvacuity": "Every allowed alphabet size gives a nonzero generator in the supported degree-one module. At size two and above, there are also longer supported generators and ambient words outside the subcomplex, so the retraction equations impose conditions in addition to freeness.",
+        "preparer": "site-publication-e135eb42e15694068832266f9199a32ca6ff6f34",
+        "reviewer": "site-review-9kvrCoecUSog-eeEzSO26zylJYZCNbPcPsvPke3E56w",
+        "source_sha256": "ce6a87b3d69cc5015f4a6d0343bb41f0cb5835d2fd11a9e145065fc0d5797c82",
+        "target_digest": "f17eb409837ca12c3b893188a9e8f826031bd6bd73a90923b9022a40c86672ec"
+      },
       "source": {
         "authors": [
           "Anthony Christiana",
@@ -40,7 +64,7 @@
         "revision": "e135eb42e15694068832266f9199a32ca6ff6f34",
         "sha256": "ce6a87b3d69cc5015f4a6d0343bb41f0cb5835d2fd11a9e145065fc0d5797c82"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f17eb409837ca12c3b893188a9e8f826031bd6bd73a90923b9022a40c86672ec"
     }
   }
