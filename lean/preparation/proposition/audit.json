@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At ambient degree zero there is one basis word, the empty word. The zero-letter alphabet is used in the suffix convention and has a word only in degree zero.",
+      "clause": "alphabet-ring-and-chains",
+      "conclusion": "The ambient modules agree in every degree under the increasing relabeling of the basis. This identifies the modules on both sides of the requested chain retraction.",
+      "definitions": "The ordered letters correspond to the positions in the finite ordinal. A function from the finite ordinal of the degree is a word, and finitely supported polynomial coefficients give its free chain module.",
+      "dependencies": "Definitions One dot Two, One dot Four and One dot Seven explain the degrees, ordered basis and tensor powers. The free tensor-word basis accounts for the finitely supported model.",
+      "hypotheses": "The coefficient ring is the integral polynomial ring in the square of the paper parameter. The indeterminate of the Lean polynomial ring corresponds to that square as an indeterminate, with no specialization.",
+      "nonvacuity": "The one-letter ambient alphabet appears at Lean parameter zero and has one word in every degree. The quantified family is therefore tested on genuine free modules.",
+      "quantifiers": "The paper uses each positive alphabet size and every nonnegative chain degree. The Lean natural parameter is one smaller than the alphabet size, so every positive size occurs exactly once.",
+      "scope_and_credit": "The alphabet and chain modules are those of Christiana and six coauthors in the first arXiv version. The source credit is for the conjecture and definitions used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the positive-degree witness is impossible, so the supported submodule is zero. In degree one the tail condition is empty and the singleton maximum is an allowed basis word.",
+      "clause": "unique-leading-maximum",
+      "conclusion": "This gives the prefixed copy of the smaller chain module in each positive degree. Proposition Five dot Five gives the subcomplex property because the boundary on a singleton prefix vanishes and the remaining term preserves the prefix.",
+      "definitions": "The supported submodule is the span of words whose first letter is the maximum and whose later letters are strictly smaller. The strict comparison is precisely membership in the predecessor alphabet.",
+      "dependencies": "Conjecture Five dot Seven specifies the suffix alphabet. Proposition Five dot Five gives the boundary formula with the negative sign for a prefix of length one.",
+      "hypotheses": "The singleton first letter is the maximum fixed by part two, and the successor-size ambient alphabet supplies that maximum. All suffix letters must come from the alphabet with the maximum removed.",
+      "nonvacuity": "The singleton maximum gives a nonzero degree-one basis vector at every alphabet size. When the ambient alphabet has one letter, a longer word is excluded by the strict tail condition.",
+      "quantifiers": "The support predicate is defined at every nonnegative degree for each positive alphabet size. In positive degree the tail condition ranges over all strictly positive indices.",
+      "scope_and_credit": "Part two fixes the maximum exactly once. Part one allows the maximum in the tail, while the larger ordered-block submodule in Conjecture Five dot Six allows all maximum-prefix lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal letters lie in the first branch and give the unchanged pair with coefficient one. Both kinds of strict comparison are possible as soon as there are two letters.",
+      "clause": "normalized-operator",
+      "conclusion": "The operator appearing at every crossing agrees with the normalized operator of Definition One dot Five. These coefficients are part of the complex being split.",
+      "definitions": "On weakly descending pairs the coefficient of the swapped word is one. On strictly ascending pairs the unchanged word has coefficient one minus the parameter and the swapped word has coefficient the parameter.",
+      "dependencies": "The coefficient table following Definition One dot Five on page four gives the three nonzero patterns and zero otherwise. The Lean branch records the corresponding finitely supported vectors.",
+      "hypotheses": "The branch condition uses the natural order on the same finite alphabet that indexes words. The coefficients lie in the integral polynomial ring used throughout the target.",
+      "nonvacuity": "At alphabet size two, the ascending and descending orders of the distinct pair exercise the two coefficient rules. Their outputs distinguish the chosen normalized operator.",
+      "quantifiers": "For each alphabet size the operator is evaluated on every ordered pair of letters and extended by linearity in the face operations.",
+      "scope_and_credit": "The target takes the normalized operator used for the paper complex in Section Five. Definition One dot Four also describes an operator before normalization with different coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outside left face and outside right face have zero crossings before deletion. For a singleton word both faces land on the empty word and their difference vanishes.",
+      "clause": "face-maps",
+      "conclusion": "The two maps implement the left and right wall faces of Figure One dot One. The function updates touch exactly the two positions at a given crossing.",
+      "definitions": "The recursion applies the crossing to adjacent positions, follows each output pair with its coefficient, then deletes the first coordinate for the left face or the last coordinate for the right face.",
+      "dependencies": "Definition One dot Seven and Figure One dot One give the directions of the crossings and the two wall deletions. The linear combination accounts for every output term of the normalized operator.",
+      "hypotheses": "For a zero-based position i, the left recursion takes i steps using identity pair indexing in descending order. The right recursion takes the reversed position as its step count and reverses pair indexing, producing ascending order from i.",
+      "nonvacuity": "Words of length at least two include faces with a genuine crossing. The zero-step deletion and the update step both occur in the construction.",
+      "quantifiers": "In a word of length one more than the Lean boundary index, the face position ranges over every coordinate. All basis words are covered by the finitely supported linear extension.",
+      "scope_and_credit": "These face maps belong to the two-term complex of Remark One dot Eight in the source. They are the ambient maps before restricting to the specified subcomplex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has zero outgoing boundary by convention. The first positive boundary is zero because the two single-letter faces coincide, thereby respecting the zero supported module in degree zero.",
+      "clause": "alternating-boundary",
+      "conclusion": "This is the paper boundary in all positive degrees. In the supported submodule the singleton prefix term vanishes, leaving the negative of the suffix boundary with the same prefix.",
+      "definitions": "Each summand is the left face minus the right face, scaled by minus one to the one-based position. The Lean exponent adds one to the zero-based face index.",
+      "dependencies": "Page three specifies the alternating face difference. Proposition Five dot Five on page eighteen gives the restriction formula for the singleton prefix, with a negative sign on the suffix term.",
+      "hypotheses": "The linear maps and alternating signs are over the same coefficient ring. The chain-map condition later uses the entire ambient boundary on a general chain.",
+      "nonvacuity": "The formula specifies infinitely many degrees and all possible words in them. The vanishing of the first boundary alone supplies no higher-degree compatibility.",
+      "quantifiers": "For each Lean natural index the boundary starts in the succeeding degree and ends in that index. The finite sum ranges over all faces of the succeeding degree.",
+      "scope_and_credit": "The boundary is the differential of the normalized two-term Yang–Baxter complex in the original paper. The subcomplex formula supplies closure under this differential.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the supported object is zero, and its inclusion and retraction satisfy the displayed identity on the zero module. All positive degrees still carry their separate identities.",
+      "clause": "family-and-left-inverse",
+      "conclusion": "The composition first includes and then retracts, yielding identity on the supported module. This is the left-inverse half of the splitting of the inclusion.",
+      "definitions": "The subtype map includes the supported submodule in the ambient free chain module. The chosen linear map has the opposite direction from that inclusion.",
+      "dependencies": "The wording that this subcomplex splits the ambient complex is read in the chain context of the immediately preceding short exact sequence in Conjecture Five dot Six.",
+      "hypotheses": "All maps in the family are linear over the integral polynomial ring. The same family is used on both sides of the boundary condition that follows.",
+      "nonvacuity": "In degree one the retraction must fix the nonzero basis element given by the maximum letter when it is included. The codomain condition and the identity have mathematical content.",
+      "quantifiers": "For every positive alphabet size, one family of linear maps is existentially quantified before the all-degree identities. Each family member has the appropriate domain and supported codomain.",
+      "scope_and_credit": "This identity is the degreewise part of the positive conjecture posed by the seven original authors in part two. The subsequent chain equality completes the requested assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The output degree zero equation compares zero maps because the degree-one boundary vanishes. The source has no independent negative degree condition.",
+      "clause": "chain-map-equation",
+      "conclusion": "The lower retraction after the ambient boundary equals the restricted boundary after the upper retraction. Combined with the identity on the inclusion, this is exactly the requested chain splitting.",
+      "definitions": "The target coerces supported outputs into the ambient chain module. With closure of the supported submodule, applying the ambient boundary to such an output is its restricted differential followed by inclusion.",
+      "dependencies": "The restricted boundary comes from the singleton-prefix instance of Proposition Five dot Five. Equality after the injective inclusion represents equality in the supported module.",
+      "hypotheses": "Both equality sides use the same ambient boundary indexed by the output degree. Proposition Five dot Five gives closure, and the subtype inclusion is injective.",
+      "nonvacuity": "The equation applies also to ambient words outside the submodule. The left-inverse condition alone has no control over their boundaries or the images of these boundaries.",
+      "quantifiers": "The equation runs over every positive source degree and every ambient chain in that degree. Consecutive components come from the same previously quantified family.",
+      "scope_and_credit": "The original claim concerns chain retraction in all degrees. Its homological direct-summand consequence is recorded as motivation and carries no additional target obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8588296d76af4d6d45bccc2fa24f7a19a33cd86fd82f8c1a67ef1ab1ac3f696",
+  "repository": "lean4human/L4H-20261211-084548-AE24-UniqueLeadingMaximumYangBaxterChainSplitting",
+  "reviewer_operation": "site-review-9kvrCoecUSog-eeEzSO26zylJYZCNbPcPsvPke3E56w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original authors give a standalone second part of Conjecture Five dot Seven on page eighteen, with the preceding sentence identifying its two alphabets. The seven clauses account for the ordered alphabet and ring, the prefixed support, both cases of the normalized operator, the two faces, the alternating and restricted boundaries, and the two equations on a single retraction family. The domain includes the singleton alphabet and the degree-zero and degree-one conventions. The ordered-block refutation registered for Conjecture Five dot Six concerns a larger support and supplies no answer for the frozen target.",
+  "source_digest": "ce6a87b3d69cc5015f4a6d0343bb41f0cb5835d2fd11a9e145065fc0d5797c82",
+  "target_id": "proposition"
+}

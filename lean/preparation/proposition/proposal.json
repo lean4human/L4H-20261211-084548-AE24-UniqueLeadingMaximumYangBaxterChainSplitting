@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $t=y^2$, so $k=\\mathbb{Z}[t]$. For $r\\ge 0$ put $X_r=\\{v_1<\\cdots<v_r\\}$ with $X_0=\\varnothing$. The chain module $C_n^{(r)}$ is the free $k$-module on words of length $n$ in $X_r$, with the empty word as the degree-zero basis.",
+      "id": "alphabet-ring-and-chains",
+      "lean_fragment": "  ∀ (m : ℕ),\n    let Word (n : ℕ) := Fin n → Fin (m + 1)\n    let Chains (n : ℕ) := Word n →₀ Polynomial ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $m\\ge 1$, let $D_\\bullet^{(m)}$ be the subcomplex of the two-term HOMFLYPT Yang–Baxter complex $C_\\bullet^{(m)}$ over $k=\\mathbb{Z}[y^2]$ given by $D_0^{(m)}=0$ and\n$$\nD_n^{(m)}=v_m C_{n-1}^{(m-1)}=\\operatorname{span}_k\\{(v_m,a_2,\\ldots,a_n):a_2,\\ldots,a_n\\in X_{m-1}\\}\\qquad(n\\ge 1).\n$$\nThus the largest letter occurs exactly once, in the first position. In degree one the empty suffix is allowed.",
+      "id": "unique-leading-maximum",
+      "lean_fragment": "    let singleLeadingMaximum (n : ℕ) : Submodule (Polynomial ℤ) (Chains n) :=\n      Finsupp.supported (Polynomial ℤ) (Polynomial ℤ)\n        {w : Word n | ∃ h : 0 < n,\n          w ⟨0, h⟩ = Fin.last m ∧ ∀ j : Fin n, 0 < j.val → w j < Fin.last m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For letters $a,b\\in X_r$, the normalized operator is given by\n$$\nR(a,b)=\n\\begin{cases}\n(b,a), & b\\le a,\\\\\n(1-t)(a,b)+t(b,a), & a<b.\n\\end{cases}\n$$",
+      "id": "normalized-operator",
+      "lean_fragment": "    let R (a b : Fin (m + 1)) : (Fin (m + 1) × Fin (m + 1)) →₀ Polynomial ℤ :=\n      if b ≤ a then Finsupp.single (b, a) 1\n      else Finsupp.single (a, b) (1 - Polynomial.X) +\n        Finsupp.single (b, a) Polynomial.X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $1\\le i\\le n$, the left face $d_i^{\\ell}$ applies $R$ successively to adjacent pairs at positions $(i-1,i),(i-2,i-1),\\ldots,(1,2)$ and then deletes the first letter of each term. The right face $d_i^r$ applies $R$ to $(i,i+1),(i+1,i+2),\\ldots,(n-1,n)$ and then deletes the last letter. Empty lists of pair operations are allowed.",
+      "id": "face-maps",
+      "lean_fragment": "    let move (n : ℕ) (pairIndex : Fin n → Fin n) (erase : Word (n + 1) → Word n)\n        (steps : Fin (n + 1)) (word : Word (n + 1)) : Chains n :=\n      Nat.rec (motive := fun k => k ≤ n → Word (n + 1) → Chains n)\n        (fun _ w => Finsupp.single (erase w) 1)\n        (fun k recur bound w =>\n          let j := pairIndex ⟨k, by omega⟩\n          Finsupp.linearCombination (Polynomial ℤ)\n            (fun ab =>\n              recur (by omega)\n                (Function.update (Function.update w j.castSucc ab.1) j.succ ab.2))\n            (R (w j.castSucc) (w j.succ)))\n        steps.val (by\n          have h := steps.isLt\n          omega) word\n    let boundary (n : ℕ) : Chains (n + 1) →ₗ[Polynomial ℤ] Chains n :=\n      Finset.univ.sum fun i : Fin (n + 1) =>\n        ((-1 : Polynomial ℤ) ^ (i.val + 1)) •\n          (Finsupp.linearCombination (Polynomial ℤ)\n            (move n id (fun w j => w j.succ) i) -\n           Finsupp.linearCombination (Polynomial ℤ)\n            (move n Fin.rev (fun w j => w j.castSucc) i.rev))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extend the faces $k$-linearly and take\n$$\n\\partial_n=\\sum_{i=1}^n(-1)^i(d_i^{\\ell}-d_i^r)\\qquad(n\\ge 1).\n$$\nThe degree-zero differential is zero. The block boundary formula in Proposition Five dot Five gives $\\partial(v_m w)=-v_m\\partial w$ for words $w$ on $X_{m-1}$, with the degree-one boundary of $D_\\bullet^{(m)}$ equal to zero.",
+      "id": "alternating-boundary",
+      "lean_fragment": "    let boundary (n : ℕ) : Chains (n + 1) →ₗ[Polynomial ℤ] Chains n :=\n      Finset.univ.sum fun i : Fin (n + 1) =>\n        ((-1 : Polynomial ℤ) ^ (i.val + 1)) •\n          (Finsupp.linearCombination (Polynomial ℤ)\n            (move n id (fun w j => w j.succ) i) -\n           Finsupp.linearCombination (Polynomial ℤ)\n            (move n Fin.rev (fun w j => w j.castSucc) i.rev))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Explicitly, for each $m$ there should be a single family of $k$-linear maps $p_n:C_n^{(m)}\\to D_n^{(m)}$ for all $n\\ge 0$ satisfying $p_n\\circ\\iota_n=\\operatorname{id}_{D_n^{(m)}}$ for all $n\\ge 0$",
+      "id": "family-and-left-inverse",
+      "lean_fragment": "    ∃ p : ∀ n, Chains n →ₗ[Polynomial ℤ] singleLeadingMaximum n,\n      (∀ n, (p n).comp (singleLeadingMaximum n).subtype = LinearMap.id) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $p_{n-1}\\circ\\partial_n=\\partial_n^D\\circ p_n$ for all $n\\ge 1$, where $\\partial^D$ is the restricted boundary.",
+      "id": "chain-map-equation",
+      "lean_fragment": "      ∀ (n : ℕ) (c : Chains (n + 1)),\n        (p n (boundary n c) : Chains n) =\n          boundary n (p (n + 1) c : Chains (n + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e135eb42e15694068832266f9199a32ca6ff6f34",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the second part of the conjecture as a family of linear left inverses that commute with the boundary in every degree, for words with the maximum letter occurring exactly once at the beginning.",
+      "credit": "Anthony Christiana, Ben Clingenpeel, Huizheng Guo, Jinseok Oh, Józef H. Przytycki, Xiao Wang, and Hongdae Yun posed this question in the first arXiv version of their paper in 2025.",
+      "motivation": "A chain retraction would exhibit the shifted homology of the smaller alphabet as a direct summand of the larger HOMFLYPT Yang–Baxter homology over the integral polynomial parameter ring.",
+      "statement": "For every integer $m\\ge 1$, let $D_\\bullet^{(m)}$ be the subcomplex of the two-term HOMFLYPT Yang–Baxter complex $C_\\bullet^{(m)}$ over $k=\\mathbb{Z}[y^2]$ given by $D_0^{(m)}=0$ and\n$$\nD_n^{(m)}=v_m C_{n-1}^{(m-1)}=\\operatorname{span}_k\\{(v_m,a_2,\\ldots,a_n):a_2,\\ldots,a_n\\in X_{m-1}\\}\\qquad(n\\ge 1).\n$$\nThus the largest letter occurs exactly once, in the first position. In degree one the empty suffix is allowed.\n\nConjecture that for every $m\\ge 1$ the inclusion $\\iota_\\bullet:D_\\bullet^{(m)}\\hookrightarrow C_\\bullet^{(m)}$ admits a $k$-linear chain retraction. Explicitly, for each $m$ there should be a single family of $k$-linear maps $p_n:C_n^{(m)}\\to D_n^{(m)}$ for all $n\\ge 0$ satisfying $p_n\\circ\\iota_n=\\operatorname{id}_{D_n^{(m)}}$ for all $n\\ge 0$ and $p_{n-1}\\circ\\partial_n=\\partial_n^D\\circ p_n$ for all $n\\ge 1$, where $\\partial^D$ is the restricted boundary.",
+      "title": "A chain splitting for words with a unique leading maximum in the HOMFLYPT Yang–Baxter complex"
+    },
+    "zh": {
+      "contribution": "形式化目标选取最大字母恰在首位出现一次的字，并将猜想第二项写成一族逐次数的线性左逆，要求同一族映射与各次微分交换。",
+      "credit": "安东尼·克里斯蒂安娜、Ben Clingenpeel、Huizheng Guo、Jinseok Oh、Józef H. Przytycki、Xiao Wang 和 Hongdae Yun 在二〇二五年论文的 arXiv 第一版中提出这一猜想。",
+      "motivation": "如果存在链收缩，较小字母表的移位同调就会在整系数多项式环上成为较大字母表的 HOMFLYPT 杨–巴克斯特同调的直和项。",
+      "statement": "对每个整数 $m\\ge 1$，在系数环 $k=\\mathbb{Z}[y^2]$ 上，取 HOMFLYPT 杨–巴克斯特二项链复形 $C_\\bullet^{(m)}$ 的子复形 $D_\\bullet^{(m)}$，令 $D_0^{(m)}=0$，并令\n$$\nD_n^{(m)}=v_m C_{n-1}^{(m-1)}=\\operatorname{span}_k\\{(v_m,a_2,\\ldots,a_n):a_2,\\ldots,a_n\\in X_{m-1}\\}\\qquad(n\\ge 1).\n$$\n最大字母恰好出现一次，且位于首位。在链次数为一时，允许空后缀。\n\n猜想对每个 $m\\ge 1$，包含映射 $\\iota_\\bullet:D_\\bullet^{(m)}\\hookrightarrow C_\\bullet^{(m)}$ 都有 $k$ 线性链收缩。具体而言，对每个 $m$，存在一族涵盖所有 $n\\ge 0$ 的 $k$ 线性映射 $p_n:C_n^{(m)}\\to D_n^{(m)}$，使得对每个 $n\\ge 0$ 有 $p_n\\circ\\iota_n=\\operatorname{id}_{D_n^{(m)}}$，并且对每个 $n\\ge 1$ 有 $p_{n-1}\\circ\\partial_n=\\partial_n^D\\circ p_n$，其中 $\\partial^D$ 是限制到子复形的微分。",
+      "title": "HOMFLYPT 杨–巴克斯特链复形中唯一最大字母居首的链分裂猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-084548-AE24-UniqueLeadingMaximumYangBaxterChainSplitting",
+  "review_scope": {
+    "boundary_cases": "The ambient empty word is present in degree zero and the supported degree-zero module is zero. A singleton maximum contributes in degree one and has zero boundary. At alphabet size one, the predecessor alphabet is empty and has only its degree-zero word.",
+    "correspondence": {
+      "conclusion": "At each alphabet size there must exist a single family of linear retractions in all nonnegative degrees, which is a left inverse of the inclusion and commutes with the boundary in every positive degree.",
+      "correspondence": "Lean uses a successor-size finite ordinal and a finitely supported word basis, with the supported submodule specifying the unique leading maximum. The injective subtype map expresses the restricted chain-map equality in the ambient module.",
+      "definitions": "The free tensor-word modules use the integral polynomial parameter ring and the normalized operator of Definitions One dot Four and One dot Five. Definition One dot Seven, Figure One dot One and page three fix the face directions, deletions and alternating signs.",
+      "hypotheses": "The ambient alphabet is any positive finite ordered alphabet. The smaller suffix alphabet omits its maximum. The coefficient parameter is formal and the ring is kept integral.",
+      "reviewer": "site-review-9kvrCoecUSog-eeEzSO26zylJYZCNbPcPsvPke3E56w",
+      "scope": "The review covers the affirmative assertion of the second part. The first part with an unrestricted suffix and the ordered-block assertion in Conjecture Five dot Six specify other subcomplexes.",
+      "source_statement": "Page eighteen of the first arXiv version, Section Five, subsection one, Conjecture Five dot Seven, part two, asks for the subcomplex prefixed by the maximum with suffix from the smaller alphabet to split the ambient chain complex."
+    },
+    "dependencies": "The paper constructs the ambient complex in Definitions One dot Two and One dot Five through One dot Seven. The singleton-prefix instance of Proposition Five dot Five establishes closure and the shifted sign. The Lean file directly encodes the boundary and the retraction equations with Mathlib.",
+    "domains": "The paper alphabet size is one larger than the Lean natural parameter. Degrees are nonnegative and the scalars are integer polynomials in the formal square parameter. The chain equation quantifies over arbitrary ambient chains.",
+    "nonvacuity": "Every allowed alphabet size gives a nonzero generator in the supported degree-one module. At size two and above, there are also longer supported generators and ambient words outside the subcomplex, so the retraction equations impose conditions in addition to freeness.",
+    "preparer": "site-publication-e135eb42e15694068832266f9199a32ca6ff6f34",
+    "reviewer": "site-review-9kvrCoecUSog-eeEzSO26zylJYZCNbPcPsvPke3E56w",
+    "source_sha256": "ce6a87b3d69cc5015f4a6d0343bb41f0cb5835d2fd11a9e145065fc0d5797c82",
+    "target_digest": "f17eb409837ca12c3b893188a9e8f826031bd6bd73a90923b9022a40c86672ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anthony Christiana",
+      "Ben Clingenpeel",
+      "Huizheng Guo",
+      "Jinseok Oh",
+      "Józef H. Przytycki",
+      "Xiao Wang",
+      "Hongdae Yun"
+    ],
+    "locator": "Page eighteen, Section Five, subsection one, Conjecture Five dot Seven, part two",
+    "path": "README.md",
+    "prior_credit": "Anthony Christiana, Ben Clingenpeel, Huizheng Guo, Jinseok Oh, Józef H. Przytycki, Xiao Wang, and Hongdae Yun posed this conjecture in the first arXiv version of their paper.",
+    "revision": "e135eb42e15694068832266f9199a32ca6ff6f34",
+    "sha256": "ce6a87b3d69cc5015f4a6d0343bb41f0cb5835d2fd11a9e145065fc0d5797c82"
+  },
+  "source_digest": "ce6a87b3d69cc5015f4a6d0343bb41f0cb5835d2fd11a9e145065fc0d5797c82",
+  "sources": {
+    "README.md": {
+      "sha256": "ce6a87b3d69cc5015f4a6d0343bb41f0cb5835d2fd11a9e145065fc0d5797c82"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ),\n    let Word (n : ℕ) := Fin n → Fin (m + 1)\n    let Chains (n : ℕ) := Word n →₀ Polynomial ℤ\n    let R (a b : Fin (m + 1)) : (Fin (m + 1) × Fin (m + 1)) →₀ Polynomial ℤ :=\n      if b ≤ a then Finsupp.single (b, a) 1\n      else Finsupp.single (a, b) (1 - Polynomial.X) +\n        Finsupp.single (b, a) Polynomial.X\n    let move (n : ℕ) (pairIndex : Fin n → Fin n) (erase : Word (n + 1) → Word n)\n        (steps : Fin (n + 1)) (word : Word (n + 1)) : Chains n :=\n      Nat.rec (motive := fun k => k ≤ n → Word (n + 1) → Chains n)\n        (fun _ w => Finsupp.single (erase w) 1)\n        (fun k recur bound w =>\n          let j := pairIndex ⟨k, by omega⟩\n          Finsupp.linearCombination (Polynomial ℤ)\n            (fun ab =>\n              recur (by omega)\n                (Function.update (Function.update w j.castSucc ab.1) j.succ ab.2))\n            (R (w j.castSucc) (w j.succ)))\n        steps.val (by\n          have h := steps.isLt\n          omega) word\n    let boundary (n : ℕ) : Chains (n + 1) →ₗ[Polynomial ℤ] Chains n :=\n      Finset.univ.sum fun i : Fin (n + 1) =>\n        ((-1 : Polynomial ℤ) ^ (i.val + 1)) •\n          (Finsupp.linearCombination (Polynomial ℤ)\n            (move n id (fun w j => w j.succ) i) -\n           Finsupp.linearCombination (Polynomial ℤ)\n            (move n Fin.rev (fun w j => w j.castSucc) i.rev))\n    let singleLeadingMaximum (n : ℕ) : Submodule (Polynomial ℤ) (Chains n) :=\n      Finsupp.supported (Polynomial ℤ) (Polynomial ℤ)\n        {w : Word n | ∃ h : 0 < n,\n          w ⟨0, h⟩ = Fin.last m ∧ ∀ j : Fin n, 0 < j.val → w j < Fin.last m}\n    ∃ p : ∀ n, Chains n →ₗ[Polynomial ℤ] singleLeadingMaximum n,\n      (∀ n, (p n).comp (singleLeadingMaximum n).subtype = LinearMap.id) ∧\n      ∀ (n : ℕ) (c : Chains (n + 1)),\n        (p n (boundary n c) : Chains n) =\n          boundary n (p (n + 1) c : Chains (n + 1))\n",
+    "state": "preparing",
+    "target_digest": "f17eb409837ca12c3b893188a9e8f826031bd6bd73a90923b9022a40c86672ec"
+  },
+  "target_id": "proposition"
+}
