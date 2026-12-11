@@ -9,5 +9,39 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-084548-AE24-UniqueLeadingMaximumYangBaxterChainSplitting",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $m\\ge 1$, let $D_\\bullet^{(m)}$ be the subcomplex of the two-term HOMFLYPT Yang–Baxter complex $C_\\bullet^{(m)}$ over $k=\\mathbb{Z}[y^2]$ given by $D_0^{(m)}=0$ and\n$$\nD_n^{(m)}=v_m C_{n-1}^{(m-1)}=\\operatorname{span}_k\\{(v_m,a_2,\\ldots,a_n):a_2,\\ldots,a_n\\in X_{m-1}\\}\\qquad(n\\ge 1).\n$$\nThus the largest letter occurs exactly once, in the first position. In degree one the empty suffix is allowed.\n\nConjecture that for every $m\\ge 1$ the inclusion $\\iota_\\bullet:D_\\bullet^{(m)}\\hookrightarrow C_\\bullet^{(m)}$ admits a $k$-linear chain retraction. Explicitly, for each $m$ there should be a single family of $k$-linear maps $p_n:C_n^{(m)}\\to D_n^{(m)}$ for all $n\\ge 0$ satisfying $p_n\\circ\\iota_n=\\operatorname{id}_{D_n^{(m)}}$ for all $n\\ge 0$ and $p_{n-1}\\circ\\partial_n=\\partial_n^D\\circ p_n$ for all $n\\ge 1$, where $\\partial^D$ is the restricted boundary.",
+          "title": "A chain splitting for words with a unique leading maximum in the HOMFLYPT Yang–Baxter complex",
+          "value": "A chain retraction would exhibit the shifted homology of the smaller alphabet as a direct summand of the larger HOMFLYPT Yang–Baxter homology over the integral parameter ring."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge 1$，在系数环 $k=\\mathbb{Z}[y^2]$ 上，取 HOMFLYPT 杨–巴克斯特二项链复形 $C_\\bullet^{(m)}$ 的子复形 $D_\\bullet^{(m)}$，令 $D_0^{(m)}=0$，并令\n$$\nD_n^{(m)}=v_m C_{n-1}^{(m-1)}=\\operatorname{span}_k\\{(v_m,a_2,\\ldots,a_n):a_2,\\ldots,a_n\\in X_{m-1}\\}\\qquad(n\\ge 1).\n$$\n最大字母恰好出现一次，且位于首位。在链次数为一时，允许空后缀。\n\n猜想对每个 $m\\ge 1$，包含映射 $\\iota_\\bullet:D_\\bullet^{(m)}\\hookrightarrow C_\\bullet^{(m)}$ 都有 $k$ 线性链收缩。具体而言，对每个 $m$，存在一族涵盖所有 $n\\ge 0$ 的 $k$ 线性映射 $p_n:C_n^{(m)}\\to D_n^{(m)}$，使得对每个 $n\\ge 0$ 有 $p_n\\circ\\iota_n=\\operatorname{id}_{D_n^{(m)}}$，并且对每个 $n\\ge 1$ 有 $p_{n-1}\\circ\\partial_n=\\partial_n^D\\circ p_n$，其中 $\\partial^D$ 是限制到子复形的微分。",
+          "title": "HOMFLYPT 杨–巴克斯特链复形中唯一最大字母居首的链分裂猜想",
+          "value": "若存在链收缩，就能在整系数参数环上把较小字母表的移位同调实现为较大字母表的 HOMFLYPT 杨–巴克斯特同调的直和项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anthony Christiana",
+          "Ben Clingenpeel",
+          "Huizheng Guo",
+          "Jinseok Oh",
+          "Józef H. Przytycki",
+          "Xiao Wang",
+          "Hongdae Yun"
+        ],
+        "locator": "Page eighteen, Section Five, subsection one, Conjecture Five dot Seven, part two",
+        "path": "README.md",
+        "prior_credit": "Anthony Christiana, Ben Clingenpeel, Huizheng Guo, Jinseok Oh, Józef H. Przytycki, Xiao Wang, and Hongdae Yun posed this conjecture in the first arXiv version of their paper.",
+        "revision": "e135eb42e15694068832266f9199a32ca6ff6f34",
+        "sha256": "ce6a87b3d69cc5015f4a6d0343bb41f0cb5835d2fd11a9e145065fc0d5797c82"
+      },
+      "state": "preparing",
+      "target_digest": "f17eb409837ca12c3b893188a9e8f826031bd6bd73a90923b9022a40c86672ec"
+    }
+  }
 }
